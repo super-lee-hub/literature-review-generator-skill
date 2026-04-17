@@ -7,6 +7,7 @@ description: Synthesize a JSON-first literature review outline from canonical su
 
 - Treat outline JSON as truth and markdown as projection.
 - Use `runtime/stage_contracts.py` plus the outline artifact models under `outline/models.py`.
+- Use `runtime/stage_payloads.py` to package deterministic outline-synthesis input from Stage 1 summaries.
 - Replace provider-config outline generation with subagent-backed synthesis.
 
 ## Execution pattern

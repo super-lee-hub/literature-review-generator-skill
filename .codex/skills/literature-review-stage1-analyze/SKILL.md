@@ -8,6 +8,7 @@ description: Analyze normalized paper source bundles into canonical literature-r
 - Treat Stage 1 as agentic generation plus deterministic normalization.
 - Read source bundles from `runtime/stage_contracts.py`.
 - Use `runtime/capability_policy.py` for text-vs-visual decisions and `runtime/subagent_policy.py` for bounded paper-worker orchestration.
+- Use `runtime/stage_payloads.py` to prepare deterministic Stage 1 work items before handing generation work to subagents.
 - Normalize all successful outputs through `summary_schema.py`.
 
 ## Execution pattern

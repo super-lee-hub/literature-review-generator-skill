@@ -15,6 +15,16 @@ from outline.models import OutlineDocument
 from runtime.architecture_gates import ArchitectureGateScope, collect_scannable_paths, scan_paths_for_forbidden_patterns
 from runtime.job_spec import JobSpec
 from runtime.source_intake import build_direct_source_bundle, build_zotero_source_bundle
+from runtime.stage_payloads import (
+    Stage1AnalysisWorkItem,
+    Stage2OutlineInput,
+    Stage3SectionWorkItem,
+    Stage4ValidationInput,
+    build_stage1_analysis_work_items,
+    build_stage2_outline_input,
+    build_stage3_section_work_items,
+    build_stage4_validation_input,
+)
 from runtime.stage_contracts import SourceBundle, StageArtifactRef, StageResult
 from services.artifact_registry import ArtifactDependencyRef, ArtifactRegistry
 from services.citation_manifest import build_citation_manifest_v2_from_review_draft
@@ -138,6 +148,45 @@ class CanonicalRuntime:
         )
         self._write_latest_pointer(status="source_bundle_ready", resume_state="non_resumable")
         return bundle
+
+    def prepare_stage1_work_items(
+        self,
+        *,
+        preprocess_evidence_by_paper_key: Mapping[str, Mapping[str, Any]] | None = None,
+        visual_refs_by_paper_key: Mapping[str, List[Mapping[str, Any]]] | None = None,
+    ) -> List[Stage1AnalysisWorkItem]:
+        source_bundle = self._load_source_bundle()
+        return build_stage1_analysis_work_items(
+            source_bundle=source_bundle,
+            preprocess_evidence_by_paper_key=preprocess_evidence_by_paper_key,
+            visual_refs_by_paper_key=visual_refs_by_paper_key,
+        )
+
+    def prepare_stage2_outline_input(self) -> Stage2OutlineInput:
+        self._ensure_summaries_loaded()
+        if not self.summaries:
+            raise ValueError("stage2 requires summaries")
+        return build_stage2_outline_input(project_name=self.job_spec.project_name, summaries=self.summaries)
+
+    def prepare_stage3_section_work_items(self) -> List[Stage3SectionWorkItem]:
+        reviewed_outline_path = self.job_workspace.artifact_path(f"{self.job_spec.project_name}_reviewed_outline.json")
+        outline_doc_path = self.job_workspace.artifact_path(f"{self.job_spec.project_name}_outline_document.json")
+        if Path(reviewed_outline_path).exists():
+            return build_stage3_section_work_items(outline_payload=self._load_json_dict(reviewed_outline_path))
+        if Path(outline_doc_path).exists():
+            return build_stage3_section_work_items(outline_payload=self._load_json_dict(outline_doc_path))
+        raise ValueError("stage3 requires reviewed or draft outline artifacts")
+
+    def prepare_stage4_validation_input(self) -> Stage4ValidationInput:
+        review_draft_path = self.job_workspace.artifact_path(f"review_drafts/{self.job_spec.project_name}_review_draft_v2.json")
+        citation_manifest_path = self.job_workspace.artifact_path(
+            f"citation_manifests/{self.job_spec.project_name}_citation_manifest_v2.json"
+        )
+        return build_stage4_validation_input(
+            review_draft=self._load_json_dict(review_draft_path),
+            citation_manifest=self._load_json_dict(citation_manifest_path),
+            paper_artifacts=self._load_paper_artifacts(),
+        )
 
     def architecture_gate_report(self) -> Dict[str, Any]:
         scope = ArchitectureGateScope(extra_canonical_roots=self.job_spec.canonical_runtime_packages)
@@ -617,6 +666,12 @@ class CanonicalRuntime:
             loaded.append(self._load_json_dict(path))
         return loaded
 
+    def _load_source_bundle(self) -> SourceBundle:
+        source_bundle_path = self.job_workspace.artifact_path("source_bundle.json")
+        if Path(source_bundle_path).exists():
+            return SourceBundle.from_dict(self._load_json_dict(source_bundle_path))
+        return self.build_source_bundle()
+
     @staticmethod
     def _load_json_dict(path: str | Path) -> Dict[str, Any]:
         return json.loads(Path(path).read_text(encoding="utf-8"))
@@ -701,6 +756,18 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     add_job_spec_argument(stage4_parser)
     stage4_parser.add_argument("--auto-apply-repairs", action="store_true", help="Apply repair pipeline automatically.")
 
+    prep1_parser = subparsers.add_parser("prepare-stage1")
+    add_job_spec_argument(prep1_parser)
+
+    prep2_parser = subparsers.add_parser("prepare-stage2")
+    add_job_spec_argument(prep2_parser)
+
+    prep3_parser = subparsers.add_parser("prepare-stage3")
+    add_job_spec_argument(prep3_parser)
+
+    prep4_parser = subparsers.add_parser("prepare-stage4")
+    add_job_spec_argument(prep4_parser)
+
     gate_parser = subparsers.add_parser("architecture-gate")
     add_job_spec_argument(gate_parser)
     return parser
@@ -752,6 +819,22 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.command == "run-stage4":
         result = runtime.run_validation(auto_apply_repairs=args.auto_apply_repairs)
         _print_json(result.to_dict())
+        return 0
+
+    if args.command == "prepare-stage1":
+        _print_json({"work_items": [item.to_dict() for item in runtime.prepare_stage1_work_items()]})
+        return 0
+
+    if args.command == "prepare-stage2":
+        _print_json(runtime.prepare_stage2_outline_input().to_dict())
+        return 0
+
+    if args.command == "prepare-stage3":
+        _print_json({"sections": [item.to_dict() for item in runtime.prepare_stage3_section_work_items()]})
+        return 0
+
+    if args.command == "prepare-stage4":
+        _print_json(runtime.prepare_stage4_validation_input().to_dict())
         return 0
 
     if args.command == "architecture-gate":

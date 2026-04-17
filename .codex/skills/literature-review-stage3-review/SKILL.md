@@ -9,6 +9,7 @@ description: Compose the literature review draft, citation manifest, and determi
   1. agentic review composition
   2. deterministic docx render
 - Use `runtime/stage_contracts.py` for stage boundaries and `runtime/subagent_policy.py` for section-writer orchestration.
+- Use `runtime/stage_payloads.py` to derive deterministic section-writing work items from the adopted outline.
 - Reuse `services/review_draft.py`, `services/citation_manifest.py`, `report_generator.py` when relevant, and `docx_writer.py` as deterministic backing surfaces.
 
 ## Execution pattern

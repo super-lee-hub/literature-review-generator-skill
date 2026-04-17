@@ -7,6 +7,7 @@ description: Validate and optionally repair literature review outputs with deter
 
 - Keep the validation core deterministic.
 - Use `runtime/stage_contracts.py`, `validation/review_validator.py`, and `services/repair_integration.py` as backing surfaces.
+- Use `runtime/stage_payloads.py` to prepare deterministic validation context summaries before any adjudication subagents are spawned.
 - Reserve subagents for ambiguous citation adjudication, repair planning, and optional repair application.
 
 ## Execution pattern
