@@ -16,6 +16,11 @@ from services.progress_state import determine_resume_state
 from services.queue_service import CancelToken, JobCancelledError
 from utils import sanitize_path_component
 
+LEGACY_JOB_RUNNER_NOTICE = (
+    "services.job_runner.JobRunner is compatibility-only. "
+    "Canonical execution should go through repo-local skills + runtime/**."
+)
+
 
 @dataclass(frozen=True)
 class JobRunRequest:
@@ -305,6 +310,9 @@ class JobRunner:
 
     def run(self, request: JobRunRequest, cancel_token: CancelToken | None = None) -> JobRunResult:
         import main as legacy_main
+
+        if hasattr(legacy_main, "logging"):
+            legacy_main.logging.warning(LEGACY_JOB_RUNNER_NOTICE)
 
         project_name = self._resolve_project_name(request)
         workspace: JobWorkspace | None = None

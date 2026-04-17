@@ -42,6 +42,11 @@ DEFAULT_MINERU_ENV_VALUES: Dict[str, str] = {
     "ALLOW_LOCAL_PARSE_FALLBACK": "true",
 }
 
+LEGACY_SETUP_NOTICE = (
+    "[legacy-shell] setup_wizard.py configures the shrinking compatibility shell only. "
+    "Canonical AI-operated runs should use repo-local skills + runtime/**."
+)
+
 API_PARAMETER_PROMPTS: tuple[tuple[str, str], ...] = (
     ("timeout_seconds", "API 超时时间（秒）"),
     ("primary_max_tokens", "主阅读引擎 max_tokens"),
@@ -412,6 +417,7 @@ def _collect_simple_fields(section: Dict[str, str], title: str, fields: Sequence
 def run_setup_wizard(config_path: str = "config.ini", env_path: str = ".env") -> None:
     """Run the interactive setup wizard and persist config/.env."""
 
+    print(LEGACY_SETUP_NOTICE)
     runtime = detect_runtime_environment()
     existing_env = read_env_file(env_path)
     sections = _load_existing_config_sections(config_path)

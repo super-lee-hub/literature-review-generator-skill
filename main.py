@@ -81,6 +81,11 @@ from summary_schema import get_core_analysis, get_paper_metadata
 from free_mode.profile_manager import build_profile_context, load_profile
 import validator
 
+LEGACY_CLI_NOTICE = (
+    "[legacy-shell] `main.py` is compatibility-only. "
+    "Canonical AI-operated execution lives in repo-local skills + runtime/**."
+)
+
 
 def get_paper_key(paper: 'Dict[str, Any] | PaperInfo') -> str:
     """为论文生成唯一身份标识（模块级别函数）
@@ -5456,6 +5461,7 @@ def sanitize_path_component(path_component: str) -> str:
 def dispatch_command(args: argparse.Namespace):  # type: ignore
     """命令分派器 - 根据参数调用相应的处理函数"""
     try:
+        print(LEGACY_CLI_NOTICE)
         runtime = detect_runtime_environment()
         print(f"[环境] 当前 Python 环境: {runtime.display_name}")
         if runtime.needs_isolation_recommendation:
