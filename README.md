@@ -1,8 +1,12 @@
-# LLM Literature Review Generator
+# literature-review-generator-skill
 
 [Chinese guide](./README.zh-CN.md) | [English guide](./README.en.md)
 
-This is a local AI literature workbench for ordinary users. You can give it a folder of PDFs or a Zotero library, then generate paper summaries, an outline, and a full literature review.
+This repository is moving toward a **skill-first, Codex-operated** literature review workbench. The canonical entrypoint is the repo-local skill:
+
+- `.codex/skills/literature-review-orchestrator/SKILL.md`
+
+Legacy human-facing CLI/GUI paths are retained only as compatibility surfaces during migration.
 
 ## What you can do
 

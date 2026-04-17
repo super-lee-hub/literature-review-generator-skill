@@ -1,8 +1,12 @@
-# LLM 文献综述生成器
+# literature-review-generator-skill
 
 [英文指南](./README.en.md) | [项目首页](./README.md)
 
-这是一个面向普通用户的本地 AI 文献工作台。你可以把 PDF 文件夹或 Zotero 文献库交给它，然后生成论文摘要、提纲和完整综述。
+这个仓库正在迁移为 **skill-first、由 Codex 驱动** 的文献分析与综述写作工作台。当前 canonical 入口是仓库内技能：
+
+- `.codex/skills/literature-review-orchestrator/SKILL.md`
+
+旧的面向人的 CLI / GUI 路径在迁移期只保留为兼容层。
 
 ## 你可以做什么
 

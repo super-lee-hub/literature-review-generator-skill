@@ -1,11 +1,11 @@
 # AGENTS.md
 
-本文件用于让新的 AI 对话或新加入的开发者，在 3 到 5 分钟内快速理解 `d:/auto-generate` 这个仓库的真实现状。
+本文件用于让新的 AI 对话或新加入的开发者，在 3 到 5 分钟内快速理解 `d:/literature-review-generator-skill` 这个仓库的真实现状。
 
-- 推荐项目名：`auto-generate`
-- 历史名称：`llm_reviewer_generator`
+- 推荐项目名：`literature-review-generator-skill`
+- 历史名称：`auto-generate`、`llm_reviewer_generator`
 - 文档定位：AI 接手文档 / 项目上下文速览 / 架构与现状说明
-- 最近更新：`2026-04-01`
+- 最近更新：`2026-04-17`
 
 ## 1. 一句话说明
 
@@ -13,6 +13,12 @@
 
 - 直接扫描 `PDF` 文件夹
 - 读取 `Zotero report + Zotero library`
+
+当前 canonical 执行入口正在迁移为仓库内 skill：
+
+- `.codex/skills/literature-review-orchestrator/SKILL.md`
+
+旧的面向人的 CLI / GUI / 外部 API 配置路径应视为兼容层，而不是未来核心。
 
 它的主流程仍然是经典三阶段：
 
