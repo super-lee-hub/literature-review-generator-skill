@@ -6420,7 +6420,7 @@ def main() -> None:  # type: ignore
     
     parser = argparse.ArgumentParser(
         description="auto-generate - AI 文献分析与综述写作工作台\n"
-                   "支持本地 GUI 和 CLI 两种模式，提供文献分析、综述生成、队列管理等功能。",
+                   "提供 legacy CLI 兼容壳与 canonical repo-local skills/runtime 路径。",
         formatter_class=argparse.RawTextHelpFormatter,
         epilog="示例:\n"
                "  # 运行交互式设置\n"

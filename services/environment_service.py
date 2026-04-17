@@ -1,4 +1,4 @@
-"""Runtime environment detection helpers for GUI and CLI entry points."""
+"""LEGACY QUARANTINE: runtime environment detection helpers for compatibility entry points."""
 
 from __future__ import annotations
 

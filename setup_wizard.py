@@ -481,11 +481,6 @@ def run_setup_wizard(config_path: str = "config.ini", env_path: str = ".env") ->
     _collect_preprocess_section(sections, extra_env_values)
     _collect_validation_section(sections, api_keys, existing_env)
     _collect_simple_fields(
-        sections["GUI"],
-        "GUI 设置",
-        (("language", "界面语言（如 zh-CN / en）"),),
-    )
-    _collect_simple_fields(
         sections["Styling"],
         "文档样式",
         (

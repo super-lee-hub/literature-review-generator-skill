@@ -90,7 +90,6 @@ def test_run_setup_wizard_covers_extended_config_and_env(monkeypatch, tmp_path) 
             "gpt-4o-mini",
             "",
             "validator-key",
-            "en",
             "Calibri",
             "11",
             "15",
@@ -157,7 +156,6 @@ def test_run_setup_wizard_covers_extended_config_and_env(monkeypatch, tmp_path) 
 
     assert parser["Performance"]["enable_stage1_validation"] == "true"
     assert parser["Performance"]["enable_stage2_validation"] == "false"
-    assert parser["GUI"]["language"] == "en"
     assert parser["Styling"]["font_name"] == "Calibri"
     assert parser["API_Parameters"]["timeout_seconds"] == "900"
     assert parser["API_Parameters"]["primary_max_tokens"] == "3500"

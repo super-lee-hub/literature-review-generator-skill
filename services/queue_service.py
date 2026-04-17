@@ -428,7 +428,6 @@ class QueueRunner:
                 concept=params.get("concept"),
                 free_mode_profile=params.get("free_mode_profile"),
                 free_mode_idea=params.get("free_mode_idea"),
-                gui=params.get("gui", False),
                 source_mode=params.get("source_mode", "direct"),
                 zotero_report=params.get("zotero_report"),
                 library_path=params.get("library_path"),

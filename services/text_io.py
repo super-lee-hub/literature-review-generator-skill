@@ -1,5 +1,5 @@
 """
-Text decoding helpers shared by CLI and GUI workflows.
+Text decoding helpers shared by compatibility shells and canonical runtime flows.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Structured progress tracking shared by CLI-triggered and GUI-triggered runs."""
+"""Structured progress tracking shared by compatibility shells and canonical runtime slices."""
 
 from __future__ import annotations
 

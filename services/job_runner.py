@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""LEGACY QUARANTINE: compatibility job runner for the pre-skill shell only."""
+
 import argparse
 import json
 import os
@@ -33,7 +35,6 @@ class JobRunRequest:
     free_mode_profile: Optional[str] = None
     free_mode_idea: Optional[str] = None
     progress_tracker: Optional[Any] = None
-    gui: bool = False
     source_mode: str = "direct"
     zotero_report: Optional[str] = None
     library_path: Optional[str] = None
@@ -94,7 +95,6 @@ def build_job_request_from_args(args: argparse.Namespace) -> JobRunRequest:
         free_mode_profile=getattr(args, "free_mode_profile", None),
         free_mode_idea=getattr(args, "free_mode_idea", None),
         progress_tracker=getattr(args, "_progress_tracker", None),
-        gui=getattr(args, "gui", False),
         source_mode=source_mode,
         zotero_report=getattr(args, "zotero_report", None),
         library_path=getattr(args, "library_path", None),
@@ -119,7 +119,6 @@ class JobRunner:
             concept=request.concept,
             free_mode_profile=request.free_mode_profile,
             free_mode_idea=request.free_mode_idea,
-            gui=request.gui,
         )
 
     def _resolve_project_name(self, request: JobRunRequest) -> str:
@@ -170,8 +169,7 @@ class JobRunner:
             "generate_section": request.generate_section,
             "retry_failed": request.retry_failed,
             "concept": request.concept or "",
-            "gui": bool(request.gui),
-        }
+            }
 
     def _build_workspace(
         self,
