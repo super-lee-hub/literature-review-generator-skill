@@ -3,7 +3,7 @@
 > Audience: maintainers / AI agents.
 > Use this document for runtime truth and compatibility reasoning, not as the primary end-user guide.
 
-This document defines the canonical truth sources, compatibility projections, deprecated paths, and removal timeline for the auto-generate project.
+This document defines the canonical truth sources, compatibility projections, deprecated paths, and removal timeline for the literature-review-generator-skill project.
 
 ## Main Truth Sources
 
@@ -162,4 +162,4 @@ This document defines the canonical truth sources, compatibility projections, de
 
 ## Conclusion
 
-This document serves as the single source of truth for the auto-generate project's data flow, compatibility layers, and deprecation timeline. All future development should adhere to these guidelines to ensure a consistent and maintainable codebase.
+This document serves as the single source of truth for the literature-review-generator-skill project's data flow, compatibility layers, and deprecation timeline. All future development should adhere to these guidelines to ensure a consistent and maintainable codebase.

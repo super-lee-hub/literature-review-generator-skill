@@ -4,7 +4,7 @@
 > This is an internal status document, not the primary end-user guide.
 
 ## Overview
-This matrix provides a comprehensive view of the current implementation status of features in the auto-generate project. It helps track what's implemented, what's partially implemented, what's legacy, and what's planned for future development.
+This matrix provides a comprehensive view of the current implementation status of features in the literature-review-generator-skill project. It helps track what's implemented, what's partially implemented, what's legacy, and what's planned for future development.
 
 ## Legend
 - `implemented`: Feature is fully implemented and functional

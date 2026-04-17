@@ -756,7 +756,7 @@ def _write_validation_reports(generator_instance: Any, report: Any, manual_revie
     report_file = os.path.join(workspace.paths.reports_dir, f"{project_name}_validation_report.txt")
     manual_report_file = os.path.join(workspace.paths.reports_dir, f"{project_name}_manual_review_report.json")
 
-    lines = ["auto-generate validation report", f"generated_at: {datetime.now().isoformat()}", "=" * 40]
+    lines = ["literature-review-generator-skill validation report", f"generated_at: {datetime.now().isoformat()}", "=" * 40]
     lines.append("summary")
     lines.append(f"total_citation_sets: {report.total_citations}")
     lines.append(f"supported: {report.supported_count}")

@@ -7,7 +7,7 @@
 文献综述自动生成器 - 工业级版本
 支持身份基断点续传、双重工作模式、智能续写、项目命名空间、智能文件查找、双引擎PDF提取、适应性速率控制、并发处理、错误管理、自动重试机制和交互式安装向导。
 
-# 作者: auto-generate 文献综述自动生成器开发团队
+# 作者: literature-review-generator-skill 文献综述自动生成器开发团队
 版本: 1.2
 更新日期: 2025-10-15
 """
@@ -1135,7 +1135,7 @@ class LiteratureReviewGenerator:
         from datetime import datetime
         
         # 创建日志记录器
-        self.logger = logging.getLogger(f"auto-generate_{datetime.now().strftime('%Y%m%d_%H%M%S')}")  # type: ignore
+        self.logger = logging.getLogger(f"literature-review-generator-skill_{datetime.now().strftime('%Y%m%d_%H%M%S')}")  # type: ignore
         self.logger.setLevel(logging.INFO)
         
         # 如果记录器已经有处理器，先清除
@@ -6425,7 +6425,7 @@ def main() -> None:  # type: ignore
     """主函数，处理命令行参数和执行相应操作"""
     
     parser = argparse.ArgumentParser(
-        description="auto-generate - AI 文献分析与综述写作工作台\n"
+        description="literature-review-generator-skill - AI 文献分析与综述写作工作台\n"
                    "提供 legacy CLI 兼容壳与 canonical repo-local skills/runtime 路径。",
         formatter_class=argparse.RawTextHelpFormatter,
         epilog="示例:\n"

@@ -431,7 +431,7 @@ def run_setup_wizard(config_path: str = "config.ini", env_path: str = ".env") ->
     }
 
     print("=" * 72)
-    print("auto-generate 配置向导")
+    print("literature-review-generator-skill 配置向导")
     print("=" * 72)
     print("这个向导会同时生成 config.ini 和 .env。API Key 与 MinerU Token 会写入 .env。")
     if os.path.exists(config_path) or os.path.exists(env_path):
