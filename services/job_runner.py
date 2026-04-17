@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, MutableMapping, Optional, cast
@@ -311,8 +312,7 @@ class JobRunner:
     def run(self, request: JobRunRequest, cancel_token: CancelToken | None = None) -> JobRunResult:
         import main as legacy_main
 
-        if hasattr(legacy_main, "logging"):
-            legacy_main.logging.warning(LEGACY_JOB_RUNNER_NOTICE)
+        logging.warning(LEGACY_JOB_RUNNER_NOTICE)
 
         project_name = self._resolve_project_name(request)
         workspace: JobWorkspace | None = None
