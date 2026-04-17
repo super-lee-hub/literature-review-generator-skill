@@ -8,7 +8,6 @@ import re
 from dataclasses import dataclass
 from typing import Dict, Mapping, MutableMapping
 
-from config_validator import test_api_connection
 from services.config_compat import apply_validation_compat_sections
 
 
@@ -342,10 +341,3 @@ def normalize_for_save(config_sections: MutableMapping[str, Dict[str, str]]) -> 
         else:
             section["api_base"] = normalize_api_base(api_base, provider=provider)
         section.pop("provider", None)
-
-
-def test_api_endpoint(api_key: str, api_base: str, model: str) -> tuple[bool, str]:
-    """Compatibility wrapper for setup-time API endpoint checks."""
-
-    normalized_base = normalize_api_base(api_base)
-    return test_api_connection(api_key=api_key, api_base=normalized_base, model=model)

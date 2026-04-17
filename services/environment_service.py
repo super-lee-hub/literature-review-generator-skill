@@ -57,29 +57,29 @@ def detect_runtime_environment(
         name = conda_name or Path(conda_prefix or current_prefix).name or "unknown"
         is_base_conda = name.lower() == "base"
         return RuntimeEnvironment(
-        "conda",
-        name,
-        current_executable,
-        current_prefix,
-        True,
-        is_base_conda,
-        False,
-        not is_base_conda,
-    )
+            "conda",
+            name,
+            current_executable,
+            current_prefix,
+            True,
+            is_base_conda,
+            False,
+            not is_base_conda,
+        )
 
     if virtual_env or current_prefix != current_base_prefix:
         env_root = virtual_env or current_prefix
         env_name = Path(env_root).name or "venv"
         return RuntimeEnvironment(
-        "venv",
-        env_name,
-        current_executable,
-        current_prefix,
-        False,
-        False,
-        True,
-        True,
-    )
+            "venv",
+            env_name,
+            current_executable,
+            current_prefix,
+            False,
+            False,
+            True,
+            True,
+        )
 
     return RuntimeEnvironment(
         "global",
