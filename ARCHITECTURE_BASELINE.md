@@ -26,8 +26,8 @@ Current runtime truth is still spread across legacy entrypoints and output files
   - Legacy stage-2 validation entrypoint
 - `docx_writer.py`
   - Legacy review rendering backend
-- `services/workflow_facade.py`
-  - Thin GUI/CLI compatibility facade
+- `runtime/orchestrator.py`
+  - Canonical skill-first orchestrator
 - `output/<project>/`
   - Legacy mixed workspace containing summaries, checkpoints, outline, review, reports
 
@@ -55,8 +55,8 @@ These files are the only durable truth for downstream execution and recovery. Le
 - `docx_writer.py`
   - Rendering backend only
   - Must not decide future citation or bibliography truth
-- `services/workflow_facade.py`
-  - Migration buffer layer shared by GUI and CLI
+- `legacy/QUARANTINE.md`
+  - Compatibility-only and removed human-first wrappers inventory
   - Must remain until both entrypoints use the same bottom-layer execution semantics
 
 ## Current Directories

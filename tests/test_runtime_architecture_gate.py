@@ -149,7 +149,10 @@ def test_architecture_gate_scope_includes_only_canonical_runtime_surfaces() -> N
     assert "tests" in exclude_blob
     assert "services/workflow_facade.py" in exclude_blob
     assert "services/job_runner.py" in exclude_blob
+    assert "services/configuration_service.py" in exclude_blob
+    assert "services/environment_service.py" in exclude_blob
     assert "main.py" in exclude_blob
+    assert "setup_wizard.py" in exclude_blob
 
 
 def test_architecture_gate_scope_keeps_legacy_compatibility_paths_out_of_canonical_scan() -> None:
@@ -169,6 +172,9 @@ def test_architecture_gate_scope_keeps_legacy_compatibility_paths_out_of_canonic
         "ai_interface.py",
         "services/workflow_facade.py",
         "services/job_runner.py",
+        "services/configuration_service.py",
+        "services/environment_service.py",
+        "setup_wizard.py",
     ]
     for target in legacy_targets:
         assert target not in include_blob
@@ -177,7 +183,12 @@ def test_architecture_gate_scope_keeps_legacy_compatibility_paths_out_of_canonic
     assert "ai_interface.py" in exclude_blob
     assert "services/workflow_facade.py" in exclude_blob
     assert "services/job_runner.py" in exclude_blob
+    assert "services/configuration_service.py" in exclude_blob
+    assert "services/environment_service.py" in exclude_blob
+    assert "setup_wizard.py" in exclude_blob
     is_scannable = getattr(scope, "is_scannable", None)
     if callable(is_scannable):
         assert is_scannable("runtime/job_spec.py") is True
         assert is_scannable("runtime/legacy_compat.py") is False
+        assert is_scannable("services/configuration_service.py") is False
+        assert is_scannable("setup_wizard.py") is False

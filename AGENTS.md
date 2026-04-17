@@ -28,8 +28,8 @@
 
 但仓库已经在主流程外围扩展出：
 
-- 本地 GUI 工作台
-- 配置与环境检测服务层
+- canonical repo-local skills + `runtime/**`
+- 兼容性的配置与环境检测服务层
 - PDF 预处理与缓存层
 - 可选本地 RAG
 - 自由模式规划器（free mode）
@@ -43,31 +43,30 @@
 
 1. `AGENTS.md`
 2. `summary_schema.py`
-3. `main.py`
-4. `gui/app.py`
-5. `services/configuration_service.py`
-6. `preprocess/service.py`
-7. `report_generator.py`
-8. `tests/test_preprocess_service.py`
-9. `tests/test_configuration_service.py`
-10. `tests/test_gui_playwright.py`
+3. `.codex/skills/literature-review-orchestrator/SKILL.md`
+4. `runtime/orchestrator.py`
+5. `runtime/stage_contracts.py`
+6. `summary_schema.py`
+7. `preprocess/service.py`
+8. `report_generator.py`
+9. `tests/test_runtime_architecture_gate.py`
+10. `tests/test_runtime_source_intake.py`
 
 其中：
 
 - `summary_schema.py` 是“阶段一输出长什么样”的当前事实来源
-- `main.py` 仍然是核心业务编排入口
-- `gui/app.py` 体现了当前产品化方向
+- `.codex/skills/literature-review-orchestrator/SKILL.md` + `runtime/orchestrator.py` 是新的 canonical 执行入口
+- `main.py` 现在应视为 legacy compatibility shell
 - `tests/*` 比很多老注释和旧文档更可信
 
 ## 3. 当前架构总览
 
 ```text
 用户入口
-├─ CLI: main.py
-└─ GUI: launch_gui.py -> gui/app.py
+├─ Canonical: .codex/skills/* + runtime/*
+└─ Legacy compatibility: main.py
 
 共享服务层
-├─ services/workflow_facade.py
 ├─ services/configuration_service.py
 ├─ services/environment_service.py
 ├─ services/progress_service.py
@@ -149,17 +148,14 @@
 ### 5.1 主入口
 
 - `main.py`
-  - 仓库的核心调度器仍在这里
-  - `LiteratureReviewGenerator` 是主业务类
-  - `dispatch_command()` 是 CLI 实际分发入口
+  - 兼容性的 legacy shell
+  - 不应再作为 canonical AI-operated 路径继续扩展
 
-- `launch_gui.py`
-  - GUI 启动器
-  - 负责端口选择、环境提示、NiceGUI 启动
+- `.codex/skills/literature-review-orchestrator/SKILL.md`
+  - canonical skill 入口
 
-- `gui/app.py`
-  - 本地 GUI 工作台
-  - 包含 workflow、setup、processing、logs、guide 等页面
+- `runtime/orchestrator.py`
+  - canonical runtime 编排器
 
 ### 5.2 配置与环境
 
@@ -324,7 +320,6 @@ output/_preprocess_cache/
 - `Retry_Settings`
 - `Stage2_Retry`
 - `Styling`
-- `GUI`
 - `API_Parameters`
 
 关键环境变量：
@@ -337,40 +332,39 @@ output/_preprocess_cache/
 - `LLM_VALIDATOR_API`
 - `MINERU_*`
 
-## 10. GUI 与 CLI 的真实关系
+## 10. Canonical path 与 legacy shell 的真实关系
 
 这部分非常重要。
 
 稳定事实：
 
-- CLI 核心入口是 `python main.py ...`
-- GUI 并没有自己重写核心引擎，而是通过 `services/workflow_facade.py -> main.dispatch_command()` 复用旧主流程
-- GUI 已经覆盖 setup、workflow、processing、logs、guide 等产品层页面
+- canonical 入口是 `.codex/skills/literature-review-orchestrator/SKILL.md` + `runtime/**`
+- `main.py` 只保留为 legacy compatibility shell
+- GUI 包装层和 facade 已退出未来核心
 
 当前分叉状态：
 
-- `workflow_facade.py` 已经为 GUI 预留了 `generate_section`、`retry_review_failed`、`free_mode_profile`、`free_mode_idea`、`progress_tracker` 等参数
-- 但 `main.py` 的 CLI parser 和 `dispatch_command()` 目前仍主要暴露旧版参数集
-- 也就是说：GUI 层和服务层已经朝更完整工作台演进，但核心引擎对这些新能力的整合还没有完全闭环
+- `runtime/**` 负责新的 job spec、stage contracts、architecture gates、canonical orchestration
+- `main.py`、`ai_interface.py`、provider-config 只应继续收缩，不应再成为未来核心
 
 因此以后排查问题时要区分三件事：
 
-- 某能力是否出现在 GUI 上
-- 某能力是否在 `workflow_facade.py` 里留了接口
-- 某能力是否真的被 `main.py` 主流程完整支持
+- 某能力是否已经进入 `.codex/skills/**`
+- 某能力是否已经进入 `runtime/**`
+- 某能力是否还只是 legacy compatibility 路径
 
-不要仅凭 GUI 按钮或测试名称就假设主引擎已经完全支持。
+不要仅凭 legacy shell 或旧测试名称就假设 canonical runtime 已经支持。
 
 ## 11. 当前技术债与注意事项
 
 这个仓库最重要的技术现状如下：
 
 - `main.py` 仍然很大，核心逻辑高度集中
-- 新能力在持续外移到 `services/`、`gui/`、`preprocess/`、`free_mode/`
+- 新能力正在外移到 `.codex/skills/`、`runtime/`、`preprocess/`、`free_mode/`
 - 项目名称尚未完全统一，很多字符串仍保留历史名 `llm_reviewer_generator`
 - 旧文档、旧注释、旧帮助文本与当前实现之间存在偏差
 - 一些中文注释/字符串存在历史编码遗留，遇到可读性差的地方，优先以代码行为和测试为准
-- `ProgressTracker` 已存在，但目前主要是 GUI 外层包装级别的开始/结束状态，并未深度接入主引擎内部逐篇进度事件
+- `main.py`、`ai_interface.py`、配置驱动入口仍有历史包袱，属于 quarantine 范围
 - `validator.py` 仍在，但默认配置是关闭的
 - `generate_policy_analysis_excel.py` 是专项导出脚本，不要误认成主流程必经步骤
 
@@ -379,12 +373,19 @@ output/_preprocess_cache/
 如果未来任务是：
 
 - 改阶段一摘要结构：先看 `summary_schema.py`、`models.py`、`report_generator.py`、相关 tests
-- 改 GUI 配置页：先看 `gui/app.py`、`services/configuration_service.py`、`tests/test_gui_playwright.py`
+- 改 canonical runtime：先看 `.codex/skills/**`、`runtime/**`、`tests/test_runtime_*.py`
 - 改 PDF 预处理：先看 `preprocess/service.py`、`rag/local_rag.py`、`tests/test_preprocess_service.py`
-- 改 CLI/GUI 对齐：先看 `services/workflow_facade.py`、`main.py`、`gui/app.py`
+- 改 legacy compatibility shell：先看 `main.py`、`setup_wizard.py`、`services/configuration_service.py`
 - 改 Word/Excel 输出：先看 `docx_writer.py`、`report_generator.py`
 
 ## 13. 推荐启动方式
+
+Canonical AI-operated:
+
+```text
+.codex/skills/literature-review-orchestrator/SKILL.md
+runtime/**
+```
 
 CLI：
 
@@ -396,25 +397,13 @@ python main.py --pdf-folder "D:\\papers" --generate-review
 python main.py --pdf-folder "D:\\papers" --run-all
 ```
 
-GUI：
-
-```bash
-python launch_gui.py
-```
-
-开发时可用：
-
-```bash
-python launch_gui.py --reload --no-show
-```
-
 ## 14. 给未来对话的简短结论
 
 如果你是新的 AI 对话，请默认把这个项目理解为：
 
 - 一个以 `main.py` 为核心引擎的本地 AI 文献分析/综述写作工作台
-- 当前正在从“单文件脚本式工具”演进为“GUI + 服务层 + 预处理层 + schema 驱动”的结构
-- `summary_schema.py`、`preprocess/service.py`、`gui/app.py` 代表了较新的方向
-- `main.py`、`validator.py`、部分帮助文本和旧命名仍带有历史包袱
+- 当前正在从“人类 GUI/CLI + 外部 API 工具”演进为“repo-local skills + runtime + retained artifact spine”的结构
+- `.codex/skills/**`、`runtime/**`、`summary_schema.py`、`preprocess/service.py` 代表较新的方向
+- `main.py`、`ai_interface.py`、provider-config 路径和旧帮助文本属于历史包袱 / quarantine 范围
 
 先看本文件，再按任务切到对应模块，不要直接把旧版 `IFLOW.md` 或零散注释当作唯一事实来源。

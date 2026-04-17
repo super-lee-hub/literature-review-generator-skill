@@ -14,8 +14,11 @@ DEFAULT_EXCLUDED_SCAN_ROOTS: tuple[str, ...] = (
     "runtime/legacy_compat.py",
     "services/workflow_facade.py",
     "services/job_runner.py",
+    "services/configuration_service.py",
+    "services/environment_service.py",
     "main.py",
     "ai_interface.py",
+    "setup_wizard.py",
 )
 
 DEFAULT_FORBIDDEN_PATTERNS: tuple[str, ...] = (

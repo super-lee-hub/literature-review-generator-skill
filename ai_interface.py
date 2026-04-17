@@ -1,3 +1,5 @@
+"""LEGACY QUARANTINE: provider-config adapter retained only for compatibility flows."""
+
 import base64
 import json
 import mimetypes

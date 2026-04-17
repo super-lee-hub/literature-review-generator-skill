@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
+"""LEGACY QUARANTINE: compatibility shell for pre-skill CLI/runtime only."""
+
 """
 文献综述自动生成器 - 工业级版本
 支持身份基断点续传、双重工作模式、智能续写、项目命名空间、智能文件查找、双引擎PDF提取、适应性速率控制、并发处理、错误管理、自动重试机制和交互式安装向导。
@@ -5573,10 +5575,9 @@ def dispatch_command(args: argparse.Namespace):  # type: ignore
             if len(project_name) > 50:
                 logging.warning(f"⚠️  项目名称过长（{len(project_name)}字符），建议使用更简洁的名称")
             
-        from services.job_runner import JobRunner
-        from services.workflow_facade import build_job_request
+        from services.job_runner import JobRunner, build_job_request_from_args
 
-        request = build_job_request(args)
+        request = build_job_request_from_args(args)
         result = JobRunner().run(request, cancel_token=getattr(args, "_cancel_token", None))
         if not result.success:
             sys.exit(result.exit_code or 1)

@@ -21,16 +21,9 @@ pip install -r requirements-dev.txt
 - `requirements-dev.txt`: development, testing, and type-checking dependencies
 - `environment.yml`: recommended conda environment bootstrap
 
-## Optional GUI E2E Tests
+## Removed GUI E2E layer
 
-The Playwright-based GUI tests are optional. If you want to run them locally:
-
-```bash
-python -m playwright install chromium
-pytest -q tests/test_gui_playwright.py
-```
-
-If Playwright is not installed, that test file will be skipped by design.
+The old Playwright-based GUI layer is no longer part of the canonical path and should not be restored for new work.
 
 ## Common Developer Commands
 
@@ -46,17 +39,7 @@ Run type checking:
 pyright
 ```
 
-Start the GUI in development mode:
-
-```bash
-start_gui_dev.bat
-```
-
-Or:
-
-```bash
-python launch_gui.py --reload --no-show
-```
+Canonical development now happens through repo-local skills and `runtime/**`.
 
 ## What Not To Commit
 

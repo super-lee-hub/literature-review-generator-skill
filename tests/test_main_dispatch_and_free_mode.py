@@ -564,7 +564,7 @@ def test_dispatch_command_routes_generate_section(monkeypatch) -> None:
 
     monkeypatch.setattr(main, "detect_runtime_environment", lambda: SimpleNamespace(display_name="test", needs_isolation_recommendation=False))
     monkeypatch.setattr(
-        "services.workflow_facade.build_job_request",
+        "services.job_runner.build_job_request_from_args",
         lambda args: SimpleNamespace(action="generate_section", generate_section=args.generate_section, progress_tracker=getattr(args, "_progress_tracker", None)),
     )
 
@@ -586,7 +586,7 @@ def test_dispatch_command_routes_retry_review_failed(monkeypatch) -> None:
 
     monkeypatch.setattr(main, "detect_runtime_environment", lambda: SimpleNamespace(display_name="test", needs_isolation_recommendation=False))
     monkeypatch.setattr(
-        "services.workflow_facade.build_job_request",
+        "services.job_runner.build_job_request_from_args",
         lambda args: SimpleNamespace(action="retry_review_failed", retry_review_failed=args.retry_review_failed, progress_tracker=getattr(args, "_progress_tracker", None)),
     )
 
@@ -609,7 +609,7 @@ def test_dispatch_command_injects_progress_tracker(monkeypatch) -> None:
 
     monkeypatch.setattr(main, "detect_runtime_environment", lambda: SimpleNamespace(display_name="test", needs_isolation_recommendation=False))
     monkeypatch.setattr(
-        "services.workflow_facade.build_job_request",
+        "services.job_runner.build_job_request_from_args",
         lambda args: SimpleNamespace(action="analyze", progress_tracker=getattr(args, "_progress_tracker", None)),
     )
 

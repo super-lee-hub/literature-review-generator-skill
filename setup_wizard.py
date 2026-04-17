@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-"""Interactive setup wizard for CLI users."""
+"""LEGACY QUARANTINE: interactive setup wizard retained only for compatibility."""
 
 from __future__ import annotations
 
@@ -509,7 +509,7 @@ def run_setup_wizard(config_path: str = "config.ini", env_path: str = ".env") ->
     print("\n配置已写入：")
     print(f"- {config_path}")
     print(f"- {env_path}")
-    print("\n现在可以继续使用命令行，或运行 launch_gui.py / start_gui.bat 打开图形界面。")
+    print("\n现在可以继续使用 legacy CLI 兼容路径，或转向仓库内 skills + runtime/** 的 canonical AI-operated 路径。")
 
 
 if __name__ == "__main__":

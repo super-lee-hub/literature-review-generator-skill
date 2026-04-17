@@ -15,7 +15,7 @@
 - 生成论文摘要、综述提纲和完整综述
 - 重试失败的论文或失败的综述章节
 - 只重跑某一章或某一节
-- 使用命令行或 GUI 操作
+- 使用 CLI 兼容路径，或使用 canonical 的仓库内 skill 路径
 - 先排队多个任务，之后再统一运行
 
 ## 开始之前
@@ -32,7 +32,7 @@ pip install -r requirements.txt
 python main.py --setup
 ```
 
-3. 如果你的项目需要 API key 或文件路径，请在 `config.ini` 或 GUI 设置页里填好。
+3. 如果你走 legacy 兼容流程，请在 `config.ini` 中填好所需路径。canonical 的 AI-operated 路径应使用仓库内 skills + `runtime/**`。
 
 ## 快速开始
 
@@ -90,7 +90,7 @@ python main.py --pdf-folder "D:\你的PDF文件夹路径" --retry-failed
 
 ## Zotero 模式
 
-如果你使用 Zotero，请先在 `config.ini` 或 GUI 里设置：
+如果你在 legacy 兼容流程中使用 Zotero，请先在 `config.ini` 里设置：
 
 - `Paths.zotero_report`
 - `Paths.library_path`
@@ -109,15 +109,12 @@ python main.py --project-name "我的综述项目" --generate-outline
 python main.py --project-name "我的综述项目" --generate-review
 ```
 
-## GUI
+## Canonical AI-operated 入口
 
-用这个命令启动 GUI：
+请使用仓库内 orchestrator skill，而不是已移除的 GUI 包装层：
 
-```bash
-python launch_gui.py
-```
-
-如果你更喜欢点按钮、看进度条、看队列，就用 GUI。
+- `.codex/skills/literature-review-orchestrator/SKILL.md`
+- `runtime/**`
 
 ## 队列任务
 
@@ -182,7 +179,7 @@ output/<project_name>__<job_id>/
 ## 排障提示
 
 - 不知道从哪里开始时，先跑 `--analyze-only`。
-- 想打开 GUI？运行 `python launch_gui.py`。
+- 想走 canonical 的 AI-operated 路径？使用 `.codex/skills/literature-review-orchestrator/SKILL.md`。
 - 只想重做综述的一部分？用 `--generate-section <section_number>`。
 - 只想重试失败项？用 `--retry-failed` 或 `--retry-review-failed`。
 - 想给这次运行起个名字？加 `--project-name`。

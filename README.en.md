@@ -15,7 +15,7 @@ Legacy human-facing CLI/GUI paths are retained only as compatibility surfaces du
 - Generate paper summaries, an outline, and a full review
 - Retry failed papers or failed review sections
 - Regenerate one section when only part of the review needs a fix
-- Use either the command line or the GUI
+- Use the CLI compatibility path or the canonical repo-local skill path
 - Queue multiple jobs and run them later
 
 ## Before you start
@@ -32,7 +32,7 @@ pip install -r requirements.txt
 python main.py --setup
 ```
 
-3. If your project needs API keys or file paths, fill them in through `config.ini` or the GUI setup page.
+3. If you are using a legacy compatibility flow, fill required file paths in `config.ini`. Canonical AI-operated runs should use repo-local skills plus `runtime/**`.
 
 ## Quick start
 
@@ -90,7 +90,7 @@ python main.py --pdf-folder "D:\YourPdfFolder" --retry-failed
 
 ## Use Zotero
 
-If you use Zotero, set these paths in `config.ini` or the GUI:
+If you use Zotero in the legacy compatibility flow, set these paths in `config.ini`:
 
 - `Paths.zotero_report`
 - `Paths.library_path`
@@ -109,15 +109,12 @@ python main.py --project-name "my_review" --generate-outline
 python main.py --project-name "my_review" --generate-review
 ```
 
-## GUI
+## Canonical AI-operated entry
 
-Start the GUI with:
+Use the repo-local orchestrator skill instead of the removed GUI wrapper:
 
-```bash
-python launch_gui.py
-```
-
-Use the GUI if you prefer clicking through setup, analysis, queue management, and progress tracking.
+- `.codex/skills/literature-review-orchestrator/SKILL.md`
+- `runtime/**`
 
 ## Queue runs
 
@@ -182,7 +179,7 @@ If you see a compatibility folder under `output/<project_name>/`, treat it as a 
 ## Troubleshooting
 
 - Not sure where to begin? Start with `--analyze-only`.
-- Want the GUI? Run `python launch_gui.py`.
+- Want the canonical AI-operated path? Use `.codex/skills/literature-review-orchestrator/SKILL.md`.
 - Need only part of a review? Use `--generate-section <section_number>`.
 - Want to retry only failures? Use `--retry-failed` or `--retry-review-failed`.
 - Want to name the run? Add `--project-name`.
