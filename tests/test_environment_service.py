@@ -8,16 +8,16 @@ from services.environment_service import (
 def test_detect_runtime_environment_identifies_dedicated_conda_env() -> None:
     runtime = detect_runtime_environment(
         environ={
-            "CONDA_PREFIX": r"D:\Anaconda\envs\auto-generate-gui",
-            "CONDA_DEFAULT_ENV": "auto-generate-gui",
+            "CONDA_PREFIX": r"D:\Anaconda\envs\literature-review-generator-skill",
+            "CONDA_DEFAULT_ENV": "literature-review-generator-skill",
         },
-        executable=r"D:\Anaconda\envs\auto-generate-gui\python.exe",
-        prefix=r"D:\Anaconda\envs\auto-generate-gui",
+        executable=r"D:\Anaconda\envs\literature-review-generator-skill\python.exe",
+        prefix=r"D:\Anaconda\envs\literature-review-generator-skill",
         base_prefix=r"D:\Anaconda",
     )
 
     assert runtime.kind == "conda"
-    assert runtime.name == "auto-generate-gui"
+    assert runtime.name == "literature-review-generator-skill"
     assert runtime.is_isolated is True
     assert runtime.needs_isolation_recommendation is False
 
@@ -66,5 +66,5 @@ def test_detect_runtime_environment_identifies_global_python() -> None:
 
 
 def test_recommended_conda_commands_use_project_env_name() -> None:
-    assert recommended_conda_create_command() == "conda create -n auto-generate-gui python=3.11"
-    assert recommended_conda_activate_command() == "conda activate auto-generate-gui"
+    assert recommended_conda_create_command() == "conda create -n literature-review-generator-skill python=3.11"
+    assert recommended_conda_activate_command() == "conda activate literature-review-generator-skill"

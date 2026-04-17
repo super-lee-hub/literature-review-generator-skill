@@ -28,9 +28,9 @@ This matrix provides a comprehensive view of the current implementation status o
 | Outline Review Compatibility | partial | Optional outline critique/arbitration/adopt surface | Present as an explicit/manual compatibility path; normal outline/review workflow does not require it |
 | Zotero Integration | implemented | Zotero report parsing and library integration | Fully functional |
 | PDF Extraction | implemented | PDF text extraction with multiple backends | Fully functional |
-| AI Integration | implemented | OpenAI-compatible API integration | Fully functional |
-| GUI Interface | implemented | Local GUI for workflow management | Fully functional - includes complete queue operations |
-| CLI Interface | implemented | Command-line interface | Fully functional |
+| AI Integration | legacy | OpenAI-compatible API integration | Compatibility-only; canonical path uses repo-local skills + runtime |
+| GUI Interface | removed | Former local GUI wrapper | Removed from the codebase |
+| CLI Interface | legacy | Command-line compatibility shell | Retained only as a shrinking compatibility surface |
 
 ## Feature Details
 
@@ -95,19 +95,19 @@ This matrix provides a comprehensive view of the current implementation status o
 - **Notes**: Fully functional with support for multiple extraction methods
 
 ### AI Integration
-- **Status**: implemented
+- **Status**: legacy
 - **Description**: OpenAI-compatible API integration
-- **Notes**: Fully functional with support for multiple API providers
+- **Notes**: Compatibility-only; canonical execution should not route through provider-config AI calls
 
 ### GUI Interface
-- **Status**: implemented
-- **Description**: Local GUI for workflow management
-- **Notes**: Fully functional - includes complete queue operations
+- **Status**: removed
+- **Description**: Former local GUI wrapper
+- **Notes**: Removed from the codebase and should not be restored for new work
 
 ### CLI Interface
-- **Status**: implemented
-- **Description**: Command-line interface
-- **Notes**: Fully functional with support for all core commands
+- **Status**: legacy
+- **Description**: Command-line compatibility shell
+- **Notes**: Still present, but should continue shrinking as the skill-first runtime takes over
 
 ## Roadmap Notes
 
@@ -130,15 +130,15 @@ This section records implementation direction/history. It should not be read as 
 
 ### P3: Queue Productization
 - Extend QueueJobSpec/QueueJobRuntime
-- Add complete queue operations to GUI
-- Update CLI to support batch queue files
+- Keep queue operations in the compatibility CLI while canonical runtime grows
+- Update the compatibility CLI to support batch queue files
 
 ### P4: Outline review simplification
 - Keep markdown outline generation as the normal path
 - Avoid claiming critique/arbitration/adopt is part of the default workflow
 - Treat any remaining outline-review helpers as optional compatibility code until explicitly removed
 
-### P5: Documentation and GUI Updates
-- Update GUI validation entry and configuration text
+### P5: Documentation and Quarantine Updates
+- Remove stale GUI references and configuration text
 - Clean up test temporary artifacts
 - Generate new truth source documentation

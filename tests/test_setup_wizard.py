@@ -119,9 +119,9 @@ def test_run_setup_wizard_covers_extended_config_and_env(monkeypatch, tmp_path) 
         "setup_wizard.detect_runtime_environment",
         lambda: RuntimeEnvironment(
             kind="conda",
-            name="auto-generate-gui",
+            name="literature-review-generator-skill",
             executable="python.exe",
-            prefix="D:/envs/auto-generate-gui",
+            prefix="D:/envs/literature-review-generator-skill",
             is_conda=True,
             is_base_conda=False,
             is_virtual_env=False,

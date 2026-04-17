@@ -129,8 +129,8 @@ This document defines the canonical truth sources, compatibility projections, de
 
 ### Queue System
 - `QueueJobSpec/QueueJobRuntime` extended with `source_snapshot`, `fingerprints`, `current_stage`, `paths`, and `produced_artifacts`
-- GUI supports complete queue operations: add, delete, reorder, save, load, run, cancel, retry, resume
-- CLI supports batch queue files and single task override
+- Legacy CLI supports batch queue files and single task override
+- Canonical skill/runtime path should replace the remaining queue shell responsibilities over time
 - Default queue policy: serial execution, fail-continue, explicit recovery, retry failed items
 
 ### Optional Outline Review Compatibility Surface
@@ -150,7 +150,7 @@ This document defines the canonical truth sources, compatibility projections, de
 ### Validation Scenarios
 - **Citation Validation**: Structured citations on disk, manifest priority, legacy regex only in compat scenarios, bibliography with only cited items
 - **Validation/Repair**: Five conclusion types, root cause classification, mapping repair effects, auto-recheck after repair
-- **Queue Validation**: GUI/CLI mixed tasks, fail-continue, cancel, resume, `--queue-file` and `--zotero-report` functionality
+- **Queue Validation**: legacy CLI tasks, fail-continue, cancel, resume, `--queue-file` and `--zotero-report` functionality
 - **Outline Runtime**: Main generation, markdown outline loading, downstream review generation
 
 ### Manual Validation

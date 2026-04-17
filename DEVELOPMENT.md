@@ -7,11 +7,11 @@ This file is for contributors and local development workflows.
 
 ## Recommended Environment
 
-The project is maintained primarily in the `auto-generate-gui` conda environment.
+The project is maintained primarily in the `literature-review-generator-skill` conda environment.
 
 ```bash
 conda env create -f environment.yml
-conda activate auto-generate-gui
+conda activate literature-review-generator-skill
 pip install -r requirements-dev.txt
 ```
 

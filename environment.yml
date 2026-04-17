@@ -1,4 +1,4 @@
-name: auto-generate-gui
+name: literature-review-generator-skill
 channels:
   - conda-forge
 dependencies:

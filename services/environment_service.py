@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Mapping
 
 
-DEFAULT_CONDA_ENV_NAME = "auto-generate-gui"
+DEFAULT_CONDA_ENV_NAME = "literature-review-generator-skill"
 DEFAULT_PYTHON_VERSION = "3.11"
 
 
